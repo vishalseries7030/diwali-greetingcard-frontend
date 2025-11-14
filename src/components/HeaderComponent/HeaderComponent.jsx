@@ -9,6 +9,7 @@ function HeaderComponent() {
 
   const handleLogout = () => {
     Cookies.remove("token");
+    localStorage.removeItem("token");
     navigate("/login");
   };
 

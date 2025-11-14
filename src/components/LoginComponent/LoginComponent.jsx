@@ -47,7 +47,10 @@ function LoginComponent() {
         { withCredentials: true }
       );
       
-      if (response.data.success) {
+      if (response.data.success && response.data.token) {
+        // Store token in localStorage for cross-origin compatibility
+        localStorage.setItem('token', response.data.token);
+        document.cookie = `token=${response.data.token}; path=/; max-age=${7 * 24 * 60 * 60}`;
         navigate("/");
       }
     } catch (error) {
